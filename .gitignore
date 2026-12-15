@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Diagnose-Ausgaben enthalten Netzwerkdaten und gehören nie ins Repo
+custom_components/airport_timecapsule/dump.txt
+custom_components/airport_timecapsule/probe.txt

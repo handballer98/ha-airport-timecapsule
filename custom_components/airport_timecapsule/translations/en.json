@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AirPort Time Capsule",
+        "description": "IP address and base station password (not the Wi-Fi password).",
+        "data": {
+          "host": "Host",
+          "password": "Base station password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect (port 5009).",
+      "invalid_auth": "Rejected – check the password."
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "boot_time": {
+        "name": "Last boot"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "clients": {
+        "name": "Wi-Fi clients"
+      },
+      "disk_size": {
+        "name": "Disk capacity"
+      },
+      "disk_free": {
+        "name": "Disk free"
+      },
+      "disk_used_percent": {
+        "name": "Disk used"
+      },
+      "status_problems": {
+        "name": "Reported problems"
+      }
+    },
+    "binary_sensor": {
+      "disk_asleep": {
+        "name": "Disk asleep"
+      },
+      "smart_problem": {
+        "name": "Disk SMART problem"
+      }
+    },
+    "button": {
+      "restart": {
+        "name": "Restart"
+      },
+      "dump": {
+        "name": "Read properties"
+      }
+    }
+  }
+}

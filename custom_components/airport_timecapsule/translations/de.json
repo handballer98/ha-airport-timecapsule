@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AirPort Time Capsule",
+        "description": "IP-Adresse und Basisstations-Passwort (nicht das WLAN-Passwort).",
+        "data": {
+          "host": "Host",
+          "password": "Basisstations-Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung (Port 5009).",
+      "invalid_auth": "Abgelehnt – Passwort prüfen."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "boot_time": {
+        "name": "Letzter Start"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "clients": {
+        "name": "WLAN-Clients"
+      },
+      "disk_size": {
+        "name": "Festplatte Kapazität"
+      },
+      "disk_free": {
+        "name": "Festplatte frei"
+      },
+      "disk_used_percent": {
+        "name": "Festplatte belegt"
+      },
+      "status_problems": {
+        "name": "Gemeldete Probleme"
+      }
+    },
+    "binary_sensor": {
+      "disk_asleep": {
+        "name": "Festplatte im Ruhezustand"
+      },
+      "smart_problem": {
+        "name": "Festplatte SMART-Problem"
+      }
+    },
+    "button": {
+      "restart": {
+        "name": "Neustart"
+      },
+      "dump": {
+        "name": "Eigenschaften auslesen"
+      }
+    }
+  }
+}
