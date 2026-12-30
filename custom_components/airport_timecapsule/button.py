@@ -14,7 +14,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .acp import AcpError, AcpProperty
 from .cfb import CfbError, parse_cfb, redact
-from .const import PROBE_PROPS, SECRET_PROPS
+from .const import PROBE_PROPS, SECRET_PROPS, WIFI_SAFE_KEYS
 from .coordinator import TimeCapsuleConfigEntry
 from .entity import TimeCapsuleEntity
 
@@ -72,6 +72,12 @@ class DumpButton(TimeCapsuleEntity, ButtonEntity):
                 if p is not None and p.error is None and p.value is not None:
                     supported += 1
                     lines.append(_describe(p))
+        try:
+            wifi = (await client.get_properties(["WiFi"])).get("WiFi")
+            if wifi is not None and wifi.value is not None:
+                lines.append(_describe_wifi(wifi))
+        except AcpError as err:
+            lines.append(f"WiFi: FEHLER {err}")
         lines.append(f"# {supported} von {len(names)} Namen unterstützt")
         path = self.hass.config.path(DUMP_FILE)
         await self.hass.async_add_executor_job(_write, path, "\n".join(lines))
@@ -98,6 +104,39 @@ def _describe(p: AcpProperty) -> str:
     if txt and all(32 <= c < 127 for c in txt):
         parts.append(f"text {txt.decode()}")
     return head + " | ".join(parts)
+
+
+def _safe(value, key=""):
+    """Zeigt Struktur und unkritische Werte; Texte außerhalb der Whitelist werden verdeckt."""
+    if isinstance(value, dict):
+        return {k: _safe(v, k) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_safe(v, key) for v in value]
+    if isinstance(value, str) and key not in WIFI_SAFE_KEYS:
+        return f"<Text, {len(value)} Zeichen>"
+    return value
+
+
+def _mask(data: bytes) -> str:
+    """Hex-Ausgabe, bei der längere Textstücke (mögliche Passwörter) durch * ersetzt sind."""
+    out, run = bytearray(), bytearray()
+    for c in data + b"\x00":
+        if 32 <= c < 127:
+            run.append(c)
+            continue
+        out += b"*" * len(run) if len(run) >= 8 else run
+        run.clear()
+        out.append(c)
+    return bytes(out[:-1]).hex()
+
+
+def _describe_wifi(p: AcpProperty) -> str:
+    v = p.value or b""
+    head = f"WiFi: {len(v)} Byte | "
+    try:
+        return head + "CFB " + repr(_safe(parse_cfb(v)))
+    except CfbError as err:
+        return head + f"CFB nicht lesbar ({err}) | maskiert {_mask(v)[:1200]}"
 
 
 def _read_probe(path: str) -> list[str]:

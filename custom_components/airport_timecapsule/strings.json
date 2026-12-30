@@ -40,6 +40,32 @@
       },
       "status_problems": {
         "name": "Reported problems"
+      },
+      "router_mode": {
+        "name": "Router mode",
+        "state": {
+          "bridge": "Bridge",
+          "dhcp_only": "DHCP only",
+          "router": "Router"
+        }
+      },
+      "status_light": {
+        "name": "Status light",
+        "state": {
+          "always_on": "Always on",
+          "flash_on_activity": "Flashes on activity"
+        }
+      },
+      "wifi_name": {
+        "name": "Wi-Fi network name"
+      },
+      "wifi_mode": {
+        "name": "Wi-Fi mode",
+        "state": {
+          "create": "Create a network",
+          "join_or_extend": "Join or extend a network",
+          "off": "Off"
+        }
       }
     },
     "binary_sensor": {
@@ -48,6 +74,9 @@
       },
       "smart_problem": {
         "name": "Disk SMART problem"
+      },
+      "auto_update": {
+        "name": "Automatic firmware updates"
       }
     },
     "button": {

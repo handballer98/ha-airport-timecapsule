@@ -17,6 +17,9 @@ Local integration for Apple **Time Capsule / AirPort** base stations. It talks t
 | Disk asleep | Whether the disk has spun down |
 | Wi-Fi clients | Number of devices connected to the base station's Wi-Fi |
 | Reported problems | Number of problems the device reports (codes in attributes) |
+| Wi-Fi network name, Wi-Fi mode | Name (guest network name as attribute) and mode: create / join or extend / off. The Wi-Fi password is **never** read or stored |
+| Router mode | Bridge, DHCP only or router (NAT) |
+| Status light, automatic firmware updates | Read-only settings of the base station |
 | Last boot, Firmware | Diagnostic sensors; serial number appears on the device page |
 | Restart button | Reboots the base station |
 | Read properties button | Writes raw device data to `dump.txt` for bug reports (passwords are left out) |

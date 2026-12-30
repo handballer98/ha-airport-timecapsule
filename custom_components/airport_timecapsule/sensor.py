@@ -26,6 +26,10 @@ async def async_setup_entry(
             DiskFreeSensor(c, "disk_free"),
             DiskUsedPercentSensor(c, "disk_used_percent"),
             ProblemsSensor(c, "status_problems"),
+            RouterModeSensor(c, "router_mode"),
+            StatusLightSensor(c, "status_light"),
+            WifiNameSensor(c, "wifi_name"),
+            WifiModeSensor(c, "wifi_mode"),
         ]
     )
 
@@ -137,6 +141,73 @@ class ProblemsSensor(TimeCapsuleEntity, SensorEntity):
     def extra_state_attributes(self) -> dict | None:
         codes = self._codes
         return None if codes is None else {"codes": codes}
+
+
+class RouterModeSensor(TimeCapsuleEntity, SensorEntity):
+    """Bridge, nur DHCP oder Router mit NAT (aus raDS und raNA)."""
+
+    _attr_translation_key = "router_mode"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["bridge", "dhcp_only", "router"]
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:router-network"
+
+    @property
+    def native_value(self) -> str | None:
+        dhcp, nat = self.coordinator.prop("raDS"), self.coordinator.prop("raNA")
+        if dhcp is None or nat is None:
+            return None
+        if nat.as_int():
+            return "router"
+        return "dhcp_only" if dhcp.as_int() else "bridge"
+
+
+class StatusLightSensor(TimeCapsuleEntity, SensorEntity):
+    """Status-LED: immer an oder blinkt bei Aktivität."""
+
+    _attr_translation_key = "status_light"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["always_on", "flash_on_activity"]
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:led-on"
+
+    @property
+    def native_value(self) -> str | None:
+        p = self.coordinator.prop("leAc")
+        return {1: "always_on", 2: "flash_on_activity"}.get(p.as_int()) if p else None
+
+
+class WifiNameSensor(TimeCapsuleEntity, SensorEntity):
+    """Name des WLANs (SSID)."""
+
+    _attr_translation_key = "wifi_name"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:wifi-cog"
+
+    @property
+    def native_value(self) -> str | None:
+        info = self.coordinator.wifi_info
+        return info.get("ssid") if info else None
+
+    @property
+    def extra_state_attributes(self) -> dict | None:
+        info = self.coordinator.wifi_info
+        return {"guest_network_name": info.get("guest_ssid")} if info else None
+
+
+class WifiModeSensor(TimeCapsuleEntity, SensorEntity):
+    """Netzwerkmodus des Funkmoduls."""
+
+    _attr_translation_key = "wifi_mode"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["create", "join_or_extend", "off"]
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:wifi-settings"
+
+    @property
+    def native_value(self) -> str | None:
+        info = self.coordinator.wifi_info
+        return {0: "create", 1: "join_or_extend", 3: "off"}.get(info.get("mode")) if info else None
 
 
 class ClientsSensor(TimeCapsuleEntity, SensorEntity):

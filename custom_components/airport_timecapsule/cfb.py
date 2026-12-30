@@ -48,6 +48,10 @@ def _value(b: bytes, pos: int) -> tuple[Any, int]:
         if pos + n > len(b):
             raise CfbError("Zahl ragt über das Ende")
         return int.from_bytes(b[pos : pos + n], "big"), pos + n
+    if m == 0x46:  # MAC-Adresse, 6 Byte
+        if pos + 6 > len(b):
+            raise CfbError("MAC ragt über das Ende")
+        return ":".join(f"{x:02x}" for x in b[pos : pos + 6]), pos + 6
     if m == 0x4F:  # Binärdaten: Länge als Zahl, dann Bytes
         length, pos = _value(b, pos)
         if not isinstance(length, int) or pos + length > len(b):

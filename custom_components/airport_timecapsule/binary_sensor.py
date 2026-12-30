@@ -14,7 +14,25 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: TimeCapsuleConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     c = entry.runtime_data
-    async_add_entities([DiskAsleepSensor(c, "disk_asleep"), SmartProblemSensor(c, "smart_problem")])
+    async_add_entities(
+        [
+            DiskAsleepSensor(c, "disk_asleep"),
+            SmartProblemSensor(c, "smart_problem"),
+            AutoUpdateSensor(c, "auto_update"),
+        ]
+    )
+
+
+class AutoUpdateSensor(TimeCapsuleEntity, BinarySensorEntity):
+    """An = die Basisstation sucht selbst nach Firmware-Updates."""
+
+    _attr_translation_key = "auto_update"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    @property
+    def is_on(self) -> bool | None:
+        p = self.coordinator.prop("SUEn")
+        return None if p is None else bool(p.as_int())
 
 
 class SmartProblemSensor(TimeCapsuleEntity, BinarySensorEntity):

@@ -19,11 +19,16 @@ class TimeCapsuleEntity(CoordinatorEntity[TimeCapsuleCoordinator]):
         model = coordinator.prop("syAP")
         fw = coordinator.prop("syVs")
         serial = coordinator.prop("sySN")
+        desc = coordinator.prop("syDs")
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=(name.as_str() if name else None) or "Time Capsule",
             manufacturer="Apple",
-            model=f"AirPort (Produkt-ID {model.as_int()})" if model else "AirPort",
+            model=(
+                desc.as_str().replace("Apple ", "").rsplit(" V", 1)[0]
+                if desc
+                else (f"AirPort (Produkt-ID {model.as_int()})" if model else "AirPort")
+            ),
             sw_version=fw.as_str() if fw else None,
             serial_number=serial.as_str() if serial else None,
         )

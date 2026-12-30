@@ -40,6 +40,32 @@
       },
       "status_problems": {
         "name": "Gemeldete Probleme"
+      },
+      "router_mode": {
+        "name": "Router-Modus",
+        "state": {
+          "bridge": "Bridge-Modus",
+          "dhcp_only": "Nur DHCP",
+          "router": "Router"
+        }
+      },
+      "status_light": {
+        "name": "Statusleuchte",
+        "state": {
+          "always_on": "Immer an",
+          "flash_on_activity": "Blinkt bei Aktivität"
+        }
+      },
+      "wifi_name": {
+        "name": "WLAN-Name"
+      },
+      "wifi_mode": {
+        "name": "WLAN-Modus",
+        "state": {
+          "create": "Netzwerk erstellen",
+          "join_or_extend": "Netzwerk beitreten oder erweitern",
+          "off": "Aus"
+        }
       }
     },
     "binary_sensor": {
@@ -48,6 +74,9 @@
       },
       "smart_problem": {
         "name": "Festplatte SMART-Problem"
+      },
+      "auto_update": {
+        "name": "Automatische Firmware-Updates"
       }
     },
     "button": {
